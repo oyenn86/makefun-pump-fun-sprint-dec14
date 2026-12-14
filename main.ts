@@ -125,6 +125,9 @@ await runBot({
 
     // Fold the batch's events into per-coin statistics.
     for (const event of batch.events) {
+      // CompleteEvent carries no reserves: the curve migrated and the
+      // harness closes any position in it, so there is nothing to fold.
+      if (event.event === 'CompleteEvent') continue;
       const price = curvePrice(
         BigInt(event.virtual_quote_reserves),
         BigInt(event.virtual_token_reserves),
